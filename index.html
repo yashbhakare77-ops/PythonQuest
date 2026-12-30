@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PYTHON QUEST — Launch Gateway</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at top, #211145 0%, #090612 65%);
+        color: #f4f0ff;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        padding: 20px;
+      }
+      .card {
+        max-width: 560px;
+        width: 100%;
+        background: rgba(18, 12, 34, 0.92);
+        border: 1px solid rgba(167, 139, 250, 0.45);
+        border-radius: 18px;
+        padding: 32px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+        text-align: center;
+      }
+      h1 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: 0.06em; color: #fde68a; }
+      p { color: #c8bfe2; line-height: 1.6; font-size: 0.95rem; }
+      .btn {
+        display: inline-block;
+        margin-top: 14px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #8b5cf6, #38f2d8);
+        color: #090612;
+        font-weight: 800;
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+      code {
+        display: block;
+        margin: 12px auto 0;
+        padding: 10px 14px;
+        background: #0a0717;
+        border: 1px solid rgba(56, 242, 216, 0.35);
+        border-radius: 10px;
+        color: #99f6e4;
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 0.86rem;
+      }
+      .status { margin-top: 14px; font-size: 0.85rem; color: #99f6e4; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>PYTHON QUEST</h1>
+      <p id="msg">Checking if the Python 3 + Supabase server is running on <strong>http://127.0.0.1:8000/</strong>...</p>
+      <a class="btn" href="http://127.0.0.1:8000/">Open Python Quest</a>
+      <div id="help" style="display:none; margin-top: 18px; text-align: left;">
+        <p style="margin-bottom: 6px;"><strong>How to start (works in Chrome, Edge, Firefox &amp; VS Code):</strong></p>
+        <p style="margin: 4px 0;">1. Double-click <strong>START_PYTHON_QUEST.bat</strong> in this folder, <em>or</em> run in VS Code terminal:</p>
+        <code>python backend/server.py</code>
+        <p style="margin: 10px 0 0;">2. Then click <strong>Open Python Quest</strong> above (or visit <strong>http://127.0.0.1:8000/</strong>).</p>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+    <script>
+      const url = 'http://127.0.0.1:8000/';
+      fetch(url + 'api/health', { mode: 'cors' })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+        .then((data) => {
+          document.getElementById('status').textContent =
+            'Server online (' + data.engine + ' • ' + data.mode + '). Redirecting...';
+          window.location.replace(url);
+        })
+        .catch(() => {
+          document.getElementById('msg').textContent =
+            'The Python Quest backend server is not running yet. Start it once so login, Supabase leaderboard, quizzes, and Python coding arena all work in any browser.';
+          document.getElementById('help').style.display = 'block';
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+# Secrets & local environment
+backend/.env
+.env
+*.env.local
+
+# Python cache & local fallback DB
+__pycache__/
+*.py[cod]
+backend/python_quest.db
+backend/python_quest.db-wal
+backend/python_quest.db-shm
+
+# Node
+app/node_modules/
+app/dist/
